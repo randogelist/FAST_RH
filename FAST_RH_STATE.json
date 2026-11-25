@@ -1,0 +1,21 @@
+{
+  "schema": "fast-rh-state-v1",
+  "status": "SETUP_PREPARED",
+  "worker_reservation": null,
+  "local_lean_executed": false,
+  "netcup_lean_executed": false,
+  "archive_staged": false,
+  "dependency_cache_verified": false,
+  "upstream_reported_check": true,
+  "netcup_work_pass": false,
+  "netcup_final_pass": false,
+  "ci_published_binary": false,
+  "endpoint_verified": false,
+  "warm_benchmark_seconds": null,
+  "upstream_lock": "UPSTREAM_LOCK.json",
+  "patch_notes_observed": {
+    "commit": "14c47a5967d75a67a14bf2d62ef1179f064c5136",
+    "active": []
+  },
+  "next": "Confirm authorized isolated Netcup environment, stage pinned data, explicitly bootstrap pinned dependencies, run warm verification."
+}

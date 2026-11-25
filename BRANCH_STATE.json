@@ -1,0 +1,16 @@
+{
+  "schema": "governed-branch-state-v1",
+  "branch": "main",
+  "role": "MAIN",
+  "active_scope": "FAST_RH",
+  "local_target": "Reproduce the exact shortened upstream proof on Netcup; warm verification target <=300 s.",
+  "evidence_status": "NONE",
+  "obstructions": [
+    "NETCUP_SERVICE_AND_RELAY_UNVERIFIED",
+    "ARCHIVES_NOT_STAGED_ON_NETCUP",
+    "DEPENDENCY_CACHE_NOT_ESTABLISHED",
+    "NO_MATCHING_RH_COMPILATION_OR_AUDIT",
+    "UPSTREAM_VERIFIER_TEMPORARY_OUTPUTS"
+  ],
+  "provider_pin_file": "WORKFLOW_PROVIDER.json"
+}

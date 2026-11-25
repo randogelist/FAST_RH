@@ -1,0 +1,15 @@
+FAST_RH INDEX
+MACRO: Execute and independently verify the accelerated Lean Riemann Hypothesis proof candidate on authorized Netcup infrastructure.
+BRANCH: main
+PROVIDER: workflows-paradise v1.4.1 @ 14c47a5967d75a67a14bf2d62ef1179f064c5136
+UPSTREAM: dbsanfte/RiemannGaussian @ bbcc0615a14ece5e6dcc8f80714e7a1e1cdd77b6
+TOOLCHAIN: leanprover/lean4:v4.33.1
+ENDPOINT: RiemannGaussian.AlpogeWindow.rh_of_principal_archived_geometry : RiemannHypothesis
+SOURCE: exact upstream gitlink; archive/closure pins in UPSTREAM_LOCK.json and pins/
+STATUS: SETUP_PREPARED; UPSTREAM_REPORTED_ONLY
+NETCUP WORK PASS: NONE
+NETCUP FINAL PASS: NONE
+PUBLISHED BINARY: NONE
+WARM BENCHMARK: NOT RUN; target <=300s
+OBSTRUCTION: authorized isolated Netcup execution/relay and cache not verified
+NEXT: Netcup stage, dependency bootstrap, strict verifier run

@@ -1,0 +1,3 @@
+[submodule "upstream/RiemannGaussian"]
+	path = upstream/RiemannGaussian
+	url = https://github.com/dbsanfte/RiemannGaussian.git

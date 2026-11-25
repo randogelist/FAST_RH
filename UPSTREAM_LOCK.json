@@ -1,0 +1,47 @@
+{
+  "schema": "fast-rh-upstream-lock-v1",
+  "upstream": {
+    "repository": "dbsanfte/RiemannGaussian",
+    "url": "https://github.com/dbsanfte/RiemannGaussian.git",
+    "commit": "bbcc0615a14ece5e6dcc8f80714e7a1e1cdd77b6",
+    "tree": "92fceb441d7b5a0c268b12f9e0f00261f6d88ba5",
+    "gitlink": "upstream/RiemannGaussian",
+    "license": "Apache-2.0",
+    "verifier": "scripts/verify_alpoge_archive_rh.py",
+    "verifier_blob": "2e8e09eb37f25eb13c5f4ee0887de084a687e87e",
+    "loader_blob": "526923d260671bd3aa5fd672eea322d5582d177c",
+    "endpoint_blob": "01cc3c25f8134cc624998bc9136f72d566bcb1de"
+  },
+  "source_archive": {
+    "base_url": "https://alpo.ge/",
+    "parts_manifest": "pins/source.sha256",
+    "parts": 14,
+    "closure_manifest_sha256": "773ca5dd8e2f9f27a81c2449a0c5559a04aa7dafd0c2197789662bc32e7dfacf"
+  },
+  "compiled_archive": {
+    "url": "https://huggingface.co/datasets/JackMcCarthy/riemann-hypothesis-build/resolve/9036e64326acf4acfae159b96664e9708445c1d1/oleans.tar.zst",
+    "revision": "9036e64326acf4acfae159b96664e9708445c1d1",
+    "sha256": "953bab5386a7849527a11960f80a2fab427c49c637d6e94cc75788dd8f40196b",
+    "objects": ".lake/build/lib/lean"
+  },
+  "environment": {
+    "platform": "linux-x86_64",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "lake_manifest_sha256": "fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774",
+    "threads_baseline": 1
+  },
+  "endpoint": {
+    "module": "CheckAlpogePrincipalArchivedGeometryRH",
+    "declaration": "RiemannGaussian.AlpogeWindow.rh_of_principal_archived_geometry",
+    "type": "RiemannHypothesis",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "archived_modules_reported": 165070,
+    "local_modules_reported": 31
+  },
+  "evidence": "UPSTREAM_REPORTED_ONLY",
+  "warm_target_seconds": 300
+}
