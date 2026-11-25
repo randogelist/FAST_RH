@@ -29,6 +29,6 @@ See [UPSTREAM_LOCK.json](UPSTREAM_LOCK.json), [NETCUP.md](NETCUP.md), and [INDEX
 
 Separate cold downloads/extraction/dependency preparation from the warm proof verification. The target of <=300 seconds is experimental, not established. Record the complete warm verification wall time, including closure selection, local elaboration and upstream standalone kernel replay. Record peak memory, host resources, toolchain and exact hashes.
 
-The upstream verifier deletes its temporary local .olean outputs on exit. First reproduce its unmodified behavior; a separately reviewed retention/export variant will be needed for an importable downstream binary. A successful benchmark alone is not a final pass or a published binary.
+The upstream verifier deletes its temporary local .olean outputs on exit. First reproduce its unmodified behavior; a separately prepared retention-only variant can preserve local candidate outputs, but has not been tested on Netcup or certified as importable. A successful benchmark alone is not a final pass or a published binary.
 
-CI templates are pinned transport/publication only and are not deployed or dispatched by this setup. The independent Netcup manager, restricted execution adapter and runner access must be independently verified. Do not run the upstream GitHub workflow in FAST_RH.
+CI templates are pinned transport/publication only and are not deployed or dispatched by this setup. Provider main has advanced to v1.5.0 with centralized CI; this project retains v1.4.1 until an explicit Sync Workflow. Do not dispatch the legacy local workflows while migration is pending. The independent Netcup manager, restricted execution adapter and runner access must be independently verified. Do not run the upstream GitHub workflow in FAST_RH.

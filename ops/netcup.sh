@@ -20,6 +20,7 @@ exec 9>"$CACHE/.fast-rh.lock"
 flock -n 9 || { echo "BLOCKED: cache in use" >&2; exit 1; }
 [[ -d "$UP/scripts" && "$(git -C "$UP" rev-parse HEAD)" == "$UP_SHA" && "$(git -C "$UP" rev-parse HEAD^{tree})" == "$UP_TREE" ]] || { echo "BLOCKED: initialize exact upstream gitlink" >&2; exit 1; }
 [[ -z "$(git -C "$UP" status --porcelain --untracked-files=all)" && -z "$(git -C "$ROOT" status --porcelain --untracked-files=all)" ]] || { echo "BLOCKED: dirty checkout" >&2; exit 1; }
+[[ -z "$(git -C "$UP" clean -ndx)" ]] || { echo "BLOCKED: ignored or untracked upstream files may shadow imports" >&2; exit 1; }
 PINS="$ROOT/pins"
 cmp "$PINS/source.sha256" "$UP/docs/research-evidence/alpoge-archive-rh/source.sha256"
 cmp "$PINS/compiled.sha256" "$UP/docs/research-evidence/alpoge-archive-rh/compiled.sha256"
@@ -33,6 +34,9 @@ check_manifest() {
 fetch_checked() {
   local url="$1" name="$2" digest="$3" target="$DL/$2"
   [[ "$name" =~ ^(lean\.tar\.gz\.part[0-9]{2}|oleans\.tar\.zst)$ && "$digest" =~ ^[a-f0-9]{64}$ ]]
+  if [[ ! -f "$target" && -f "$target.partial" ]] && printf '%s  %s\n' "$digest" "$target.partial" | sha256sum -c - >/dev/null 2>&1; then
+    mv "$target.partial" "$target"
+  fi
   if [[ ! -f "$target" ]]; then
     curl --fail --location --proto '=https' --proto-redir '=https' --retry 4 --continue-at - --output "$target.partial" "$url"
     printf '%s  %s\n' "$digest" "$target.partial" | sha256sum -c -
@@ -52,7 +56,13 @@ case "${1:-}" in
  stage)
   mkdir -p "$DL"
   df -h "$CACHE"; free -h
-  while read -r digest name; do fetch_checked "https://alpo.ge/$name" "$name" "$digest"; done < "$PINS/source.sha256"
+  parts=()
+  while read -r digest name; do
+    [[ "$name" =~ ^lean\.tar\.gz\.part[0-9]{2}$ ]]
+    fetch_checked "https://alpo.ge/$name" "$name" "$digest"
+    parts+=("$DL/$name")
+  done < "$PINS/source.sha256"
+  [[ "${#parts[@]}" -eq 14 ]]
   read -r digest name < "$PINS/compiled.sha256"
   fetch_checked "$ARCHIVE_URL" "$name" "$digest"
   if [[ -f "$CACHE/STAGED" ]]; then check_staged; echo "Existing stage retained"; exit 0; fi
@@ -60,7 +70,7 @@ case "${1:-}" in
   build="$(mktemp -d "$CACHE/extract.XXXXXXXX")"
   mkdir "$build/source" "$build/objects"
   echo "Extraction staging: $build"
-  cat "$DL"/lean.tar.gz.part[0-9][0-9] | extract_safe 'r|gz' "$build/source"
+  cat "${parts[@]}" | extract_safe 'r|gz' "$build/source"
   zstd -dc "$DL/oleans.tar.zst" | extract_safe 'r|' "$build/objects"
   [[ "$(cat "$build/source/lean/lean-toolchain")" == "$TOOLCHAIN" ]]
   printf '%s  %s\n' "$LAKE_SHA" "$build/source/lean/lake-manifest.json" | sha256sum -c -
@@ -80,7 +90,14 @@ case "${1:-}" in
   printf '%s\n' "$UP_SHA" > "$CACHE/DEPS_PREPARED"
   echo "DEPENDENCIES_PREPARED (not a proof pass)"
   ;;
- verify)
+ status)
+  df -h "$CACHE"; free -h; uname -m
+  printf 'vm.max_map_count=%s\n' "$(cat /proc/sys/vm/max_map_count)"
+  if [[ -f "$CACHE/STAGED" ]]; then check_staged; echo "STAGE_MARKER_MATCH"; else echo "STAGE_NOT_RECORDED"; fi
+  if [[ -f "$CACHE/DEPS_PREPARED" && "$(cat "$CACHE/DEPS_PREPARED")" == "$UP_SHA" ]]; then echo "DEPENDENCY_MARKER_MATCH"; else echo "DEPENDENCIES_NOT_RECORDED"; fi
+  echo "Status is diagnostic, not proof evidence."
+  ;;
+ verify|verify-retain)
   check_staged
   [[ -f "$CACHE/DEPS_PREPARED" && "$(cat "$CACHE/DEPS_PREPARED")" == "$UP_SHA" ]] || { echo "BLOCKED: dependency bootstrap not recorded" >&2; exit 1; }
   command -v bwrap >/dev/null
@@ -98,8 +115,17 @@ case "${1:-}" in
     (cd "$SRC"; "$LAKE" env lean --version)
     cat "$PINS/compiled.sha256"
   } > "$RUN/environment.txt"
+  verifier="$UP/scripts/verify_alpoge_archive_rh.py"
+  extra=()
+  printf 'mode=%s\n' "$1" >> "$RUN/environment.txt"
+  if [[ "$1" == verify-retain ]]; then
+    verifier="$RUN/verify_retained.py"
+    python3 -I "$ROOT/ops/prepare_retained_verifier.py" "$UP" "$verifier"
+    export FAST_RH_UPSTREAM_ROOT="$UP"
+    extra=(--retain-local "$RUN/local-candidate")
+  fi
   set +e
-  /usr/bin/time -v -o "$RUN/timing.txt" python3 "$UP/scripts/verify_alpoge_archive_rh.py" "$SRC" "$OBJ" --sandbox 2>&1 | tee "$RUN/check.log"
+  /usr/bin/time -v -o "$RUN/timing.txt" python3 "$verifier" "$SRC" "$OBJ" --sandbox "${extra[@]}" 2>&1 | tee "$RUN/check.log"
   codes=("${PIPESTATUS[@]}")
   set -e
   printf 'verifier_exit=%s\nlog_exit=%s\n' "${codes[0]}" "${codes[1]}" > "$RUN/status.txt"
@@ -109,5 +135,5 @@ case "${1:-}" in
   echo "VERIFIER_EXIT_ZERO: inspect complete endpoint/axiom/replay logs; not an authenticated final pass"
   ;;
  *)
-  echo "Usage: bash ops/netcup.sh {stage|deps|verify}" >&2; exit 2;;
+  echo "Usage: bash ops/netcup.sh {status|stage|deps|verify|verify-retain}" >&2; exit 2;;
 esac

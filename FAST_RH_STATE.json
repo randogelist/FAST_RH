@@ -14,8 +14,21 @@
   "warm_benchmark_seconds": null,
   "upstream_lock": "UPSTREAM_LOCK.json",
   "patch_notes_observed": {
-    "commit": "14c47a5967d75a67a14bf2d62ef1179f064c5136",
+    "commit": "d6cc95897549c032c88aabca253d1ba1b2472629",
     "active": []
   },
-  "next": "Confirm authorized isolated Netcup environment, stage pinned data, explicitly bootstrap pinned dependencies, run warm verification."
+  "next": "Verify Netcup transport or perform reviewed manual isolated Netcup staging; run original verifier first, optional separate retention run after.",
+  "provider_main_observed": {
+    "version": "1.5.0",
+    "commit": "d6cc95897549c032c88aabca253d1ba1b2472629",
+    "pin_changed": false,
+    "conflict": "New provider centralizes CI; explicit Sync Workflow required before migration."
+  },
+  "retention_variant": "PREPARED_STATIC_ONLY",
+  "central_relay_observation": {
+    "run_id": 45551092178,
+    "job_id": 138992180046,
+    "state": "queued",
+    "matching_fast_rh_request": false
+  }
 }

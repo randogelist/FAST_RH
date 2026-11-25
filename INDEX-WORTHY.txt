@@ -13,3 +13,7 @@ PUBLISHED BINARY: NONE
 WARM BENCHMARK: NOT RUN; target <=300s
 OBSTRUCTION: authorized isolated Netcup execution/relay and cache not verified
 NEXT: Netcup stage, dependency bootstrap, strict verifier run
+
+RETENTION: separate verify-retain variant prepared; no binary produced
+RELAY: provider run 45551092178 queued; no matching FAST_RH request
+PROVIDER MAIN OBSERVED: v1.5.0 @ d6cc95897549c032c88aabca253d1ba1b2472629; pin unchanged; central CI migration pending

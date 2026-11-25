@@ -24,3 +24,15 @@ Stage is downloads, hash checks and safe extraction only. It may be lengthy; par
 The `verify` logs and resource/timing records go to the cache's `runs/` directory; the logs are local diagnostic evidence only. Confirm matching theorem name/type and axiom audit, complete standalone kernel replay, exit code and measured duration. Do not call a partial check a PASS. The original verifier creates temporary outputs and deletes them. Retention/export and authenticated final receipts require further reviewed implementation.
 
 No generic relay command or arbitrary payload is authorized. The provider relay is not confirmed deployed; a reviewed manual Netcup operation or a later specifically authorized, allowlisted service adapter is required. Never copy the upstream CI job into our pipeline.
+
+## Optional local binary retention (separate run)
+
+The original `verify` is the reference timing run. A new, separately labeled `verify-retain` mode generates a temporary derived verifier from the exact pinned upstream Git blob, using four checked text replacements. It changes only verifier output handling and the location of the original source root; mathematical files and the elaboration/replay commands are unchanged. It copies the local binary output only after standalone replay returns zero. The candidate includes local binary hashes, local source hashes and the selected archive-source closure. The output still depends on the pinned upstream archive and Mathlib/toolchain; it is not a self-contained package or authenticated final pass.
+
+Run after the original verification, in the same authorized environment:
+```bash
+bash ops/netcup.sh status
+bash ops/netcup.sh verify-retain
+```
+
+The retention run's wall time includes copying/hashing and is separate from the <=300 s reference benchmark. A failed/partial retention directory is not a candidate unless the complete status marker, exit status, hashes and matching audit are present. The generated verifier has not been executed or tested on Netcup. The complete upstream source checkout must have no untracked or ignored files that could shadow imports. Source archive extraction uses exactly the 14 hash-pinned parts in manifest order.
