@@ -1,6 +1,8 @@
 # FAST_RH
 
-**Goal:** Execute and independently verify the accelerated Lean Riemann Hypothesis proof candidate on authorized Netcup infrastructure.
+Use [CI_ROUTING.json](CI_ROUTING.json) for new provider work on WSL-Leaner. The native cache on E: holds generated binaries. GitHub artifact uploads and Netcup dispatch are disabled.
+
+**Goal:** Execute and independently verify the accelerated Lean Riemann Hypothesis proof candidate.
 
 Status: **PINNED_SOURCE / SETUP_PREPARED**. No Lean execution, authenticated Netcup receipt, successful runtime measurement, or verified RH theorem is claimed by this repository.
 
@@ -31,4 +33,4 @@ Separate cold downloads/extraction/dependency preparation from the warm proof ve
 
 The upstream verifier deletes its temporary local .olean outputs on exit. First reproduce its unmodified behavior; a separately prepared retention-only variant can preserve local candidate outputs, but has not been tested on Netcup or certified as importable. A successful benchmark alone is not a final pass or a published binary.
 
-CI templates are pinned transport/publication only and are not deployed or dispatched by this setup. Provider main has advanced to v1.5.0 with centralized CI; this project retains v1.4.1 until an explicit Sync Workflow. Do not dispatch the legacy local workflows while migration is pending. The independent Netcup manager, restricted execution adapter and runner access must be independently verified. Do not run the upstream GitHub workflow in FAST_RH.
+The prior SPINAL session, timeout and publication workflows are retained under `archive/netcup/workflows/`. New work uses WSL-Leaner on E:. If the pool is unavailable the work stays pending. Netcup dispatch and fallback are retired.

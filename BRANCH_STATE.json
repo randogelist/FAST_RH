@@ -3,15 +3,15 @@
   "branch": "main",
   "role": "MAIN",
   "active_scope": "FAST_RH",
-  "local_target": "Reproduce the exact shortened upstream proof on Netcup; warm verification target <=300 s.",
+  "local_target": "Reproduce the exact shortened upstream proof on WSL-Leaner E: after a separately authorized build; warm verification target <=300 s.",
   "evidence_status": "NONE",
   "obstructions": [
-    "NETCUP_SERVICE_AND_RELAY_UNVERIFIED",
-    "ARCHIVES_NOT_STAGED_ON_NETCUP",
+    "WSL_E_PROJECT_DISPATCH_PENDING",
+    "ARCHIVES_NOT_STAGED_ON_E",
     "DEPENDENCY_CACHE_NOT_ESTABLISHED",
     "NO_MATCHING_RH_COMPILATION_OR_AUDIT",
-    "RETENTION_VARIANT_UNTESTED",
-    "PROVIDER_CENTRAL_CI_MIGRATION_PENDING_EXPLICIT_SYNC"
+    "RETENTION_VARIANT_UNTESTED"
   ],
-  "provider_pin_file": "WORKFLOW_PROVIDER.json"
+  "provider_pin_file": "WORKFLOW_PROVIDER.json",
+  "current_ci_routing": "CI_ROUTING.json"
 }
